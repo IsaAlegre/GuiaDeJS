@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Array: sort y reverse</title>
+</head>
+<body>
+    <h1>Sueldos de Empleados</h1>
+    
+    <button onclick="cargarSueldos()">Cargar Sueldos</button>
+    
+    <div id="resultado"></div>
+    
+    <script>
+        function cargarSueldos() {
+            var sueldos = [];
+            var sueldo = 0;
+            var contador = 0;
+            
+            do {
+                sueldo = parseFloat(prompt("Ingrese el sueldo del empleado (0 para finalizar):"));
+                
+                if (sueldo != 0) {
+                    sueldos.push(sueldo);
+                    contador++;
+                }
+            } while (sueldo != 0);
+            
+            document.getElementById("resultado").innerHTML = 
+                "<h3>Sueldos ingresados:</h3>" +
+                "<p>Total de empleados: " + contador + "</p>" +
+                "<p>Sueldos: [" + sueldos.join(", ") + "]</p>";
+            
+            sueldos.sort(function(a, b) {
+                return a - b;
+            });
+            
+            document.getElementById("resultado").innerHTML += 
+                "<h3>Sueldos ordenados de mayor a menor:</h3>" +
+                "<p>[" + sueldos.reverse().join(", ") + "]</p>";
+                        }
+    </script>
+    
+</body>
+</html>

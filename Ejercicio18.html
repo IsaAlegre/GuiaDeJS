@@ -1,0 +1,32 @@
+<button onclick="numeroMenor()">Número entero menor</button>
+
+<script type="text/javascript">
+  // Función principal que captura los datos
+  function numeroMenor() {
+    let num1 = parseInt(prompt("Ingrese el primer número"));
+    let num2 = parseInt(prompt("Ingrese el segundo número"));
+    let num3 = parseInt(prompt("Ingrese el tercer número"));
+    
+    // Llama a la función que usa parámetros
+    mostrarMenor(num1, num2, num3);
+  }
+
+  // Función con parámetros que calcula y muestra
+  function mostrarMenor(num1, num2, num3) {
+    let menor = -1; // (La guía inicializa en -1, aunque es mejor práctica inicializar con num1)
+    
+    if (num1 < num2 && num1 < num3) {
+      menor = num1;
+    } else if (num2 < num1 && num2 < num3) {
+      menor = num2;
+    } else if (num3 < num2 && num3 < num1) {
+        menor = num3;
+    } else {
+      // (La guía no maneja casos de igualdad, este 'else' es una corrección lógica)
+      // Si no se asignó, el menor es uno de los primeros (o son iguales)
+      if (menor == -1) menor = num1; 
+    }
+    
+    document.write("El número menor es: " + menor);
+  }
+</script>
